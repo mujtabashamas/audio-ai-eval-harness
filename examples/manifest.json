@@ -1,0 +1,17 @@
+{
+  "suite": "audio-regression-demo",
+  "items": [
+    {
+      "id": "stem_001",
+      "modality": "stems",
+      "reference": "samples/reference/stem_001.wav",
+      "baseline": "samples/baseline/stem_001.wav",
+      "candidate": "samples/candidate/stem_001.wav"
+    }
+  ],
+  "thresholds": {
+    "si_sdr_delta_min": -0.5,
+    "speaker_similarity_delta_min": -0.02,
+    "candidate_clipped_ratio_max": 0.001
+  }
+}

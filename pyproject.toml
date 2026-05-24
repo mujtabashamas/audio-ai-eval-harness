@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "audio-ai-eval-harness"
+version = "0.1.0"
+description = "Evaluation harness for voice cloning, music generation, and stem separation regressions."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Mujtaba Shamas" }]
+dependencies = [
+  "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+]
+speech = [
+  "speechbrain>=1.0",
+  "torch>=2.1",
+  "torchaudio>=2.1",
+]
+music = [
+  "frechet-audio-distance>=0.3",
+]
+
+[project.scripts]
+audio-eval = "audio_eval.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["audio_eval*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
